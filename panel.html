@@ -1,0 +1,127 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Vital-Tag Net</title>
+<style>
+:root{--bg:#0f1115;--card:#181b22;--line:#262a33;--txt:#e9ecf1;--dim:#8b93a1;--r:#e5484d;--y:#f5c542;--g:#3dd68c;--k:#7c7f87;--n:#5b6170}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt)}
+header{position:sticky;top:0;z-index:2;background:rgba(15,17,21,.96);border-bottom:1px solid var(--line);padding:12px 14px 10px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+h1{font-size:17px;margin:0;font-weight:650}#st{font-size:12px;color:var(--dim);margin-top:2px}
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:10px}
+.tile{border-radius:10px;padding:6px 4px;text-align:center;background:var(--card);border:1px solid var(--line)}
+.tile b{display:block;font-size:22px;line-height:1.1}.tile span{font-size:9.5px;color:var(--dim);letter-spacing:.2px;white-space:nowrap}
+.tile.r b{color:var(--r)}.tile.k b{color:#c9ccd3}.tile.y b{color:var(--y)}.tile.g b{color:var(--g)}.tile.l b{color:#ff9f43}
+button{background:#232733;color:var(--txt);border:1px solid var(--line);border-radius:9px;padding:8px 11px;font-size:13px;white-space:nowrap;cursor:pointer}
+button.on{background:#2b3550;border-color:#3d4c75}button:disabled{opacity:.55}
+.ping{display:flex;align-items:center;gap:10px;margin-top:10px}
+.ping button{flex:0 0 auto;background:#1d3a5c;border-color:#2d5a8c;font-weight:650;padding:10px 14px}
+.ping span{font-size:12px;color:var(--dim)}
+main{padding:10px 10px 90px;max-width:720px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-left:8px solid var(--n);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.sosbar{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--r);color:#fff;border-radius:9px;padding:8px 10px;margin:10px 0 0;font-weight:650;font-size:14px}
+.card.sos{box-shadow:0 0 0 2px var(--r)}
+.c0{border-left-color:var(--g)}.c1{border-left-color:var(--y)}.c2{border-left-color:var(--r)}.c3{border-left-color:var(--n)}.c4{border-left-color:#000;background:#14151a}
+.c2.new{animation:p 1s ease-in-out 4}@keyframes p{50%{background:#3a1416}}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.name{font-weight:650;font-size:16px}.badge{font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;letter-spacing:.4px}
+.b0{background:#163b2a;color:var(--g)}.b1{background:#3d3416;color:var(--y)}.b2{background:#45191b;color:#ff8a8d}.b3{background:#262a33;color:var(--dim)}.b4{background:#000;color:#fff;border:1px solid #444}
+.reag{font-size:11px;background:#1f3b4d;color:#8fd3ff;border-radius:999px;padding:3px 8px;margin-left:6px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.v{background:#11141a;border-radius:9px;padding:7px 6px;text-align:center}.v b{display:block;font-size:20px}.v span{font-size:10px;color:var(--dim)}
+.v.na b{color:var(--k);font-size:15px;padding:3px 0}.v.t b{font-size:15px;padding:3px 0}.v.bad{background:#2a1517;box-shadow:inset 0 0 0 1px #5a2427}.v.bad b{color:#ff8a8d}.v.ok b{color:var(--g)}
+.hist{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.sp{background:#11141a;border-radius:9px;padding:5px 6px 3px}.sp div{font-size:10px;color:var(--dim);display:flex;justify-content:space-between}
+.sp svg{display:block;width:100%;height:34px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:9px;flex-wrap:wrap;font-size:12.5px}
+.loc a{color:#8fd3ff;font-weight:600;text-decoration:none}.loc small{color:var(--dim)}
+.go{background:#1d3a2c;border-color:#2b6b4a;color:#bff2d6;font-weight:650}
+.gost{font-size:11.5px;color:var(--dim)}
+.meta{font-size:12px;color:var(--dim);margin-top:8px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.late{color:#ff9f43;font-weight:600}
+.empty{padding:40px 20px;text-align:center;color:var(--dim)}
+footer{position:fixed;bottom:0;left:0;right:0;background:rgba(15,17,21,.97);border-top:1px solid var(--line);padding:10px 12px;display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:12px;color:var(--dim)}
+</style></head><body>
+<header><div class="top"><div><h1>Vital-Tag Net</h1><div id="st">łączenie...</div></div>
+<button id="snd">&#128264; wył.</button></div>
+<div class="tiles"><div class="tile r"><b id="ns">0</b><span>SOS</span></div><div class="tile r"><b id="nr">0</b><span>CZERWONI</span></div><div class="tile k"><b id="nk">0</b><span>CZARNI</span></div>
+<div class="tile y"><b id="ny">0</b><span>ŻÓŁCI</span></div><div class="tile g"><b id="ng">0</b><span>ZIELONI</span></div><div class="tile l"><b id="nl">0</b><span>BRAK ŁĄCZN.</span></div></div>
+<div class="ping"><button id="info">&#128227; Hej, dajcie info</button><span id="inf">wszystkie tagi zmierzą i odeślą wyniki</span></div></header>
+<main id="list"><div class="empty">Czekam na dane z tagów…</div></main>
+<footer><span id="aw">czuwanie</span><span><button id="stay">Przedłuż</button> <button id="slp">Uśpij</button></span></footer>
+<script>
+const K=["ZIELONY","ŻÓŁTY","CZERWONY","BRAK DANYCH","CZARNY","SOS"],E=["norma","nieprawidł.",null,"kalibr."];
+const KC=["#3dd68c","#f5c542","#e5484d","#5b6170","#000","#e5484d"];
+let snd=false,ac,prev={};
+const $=id=>document.getElementById(id);
+$("snd").onclick=function(){snd=!snd;this.textContent=(snd?"\u{1F50A} wł.":"\u{1F508} wył.");this.classList.toggle("on",snd);
+ if(snd&&!ac){ac=new(window.AudioContext||window.webkitAudioContext)();}};
+$("stay").onclick=()=>fetch("/stay").then(tick);
+$("slp").onclick=()=>{if(confirm("Uśpić ratownika? Strona przestanie działać do przebudzenia (przycisk BOOT)."))fetch("/sleep");};
+$("info").onclick=()=>fetch("/ping").then(tick);
+function beep(){if(navigator.vibrate)navigator.vibrate([300,120,300]);if(!snd||!ac)return;
+ [0,.45].forEach(t=>{const o=ac.createOscillator(),g=ac.createGain();o.type="square";o.frequency.value=880;o.connect(g);g.connect(ac.destination);g.gain.value=.15;o.start(ac.currentTime+t);o.stop(ac.currentTime+t+.3);});}
+const pr=p=>p.sos!=null?-1:p.lost?2:({2:0,4:1,1:3,3:4,0:5})[p.cat];
+const wDrodze=id=>fetch("/ok?id="+id).then(tick);
+const ago=s=>s<60?s+" s":s<3600?Math.floor(s/60)+" min":Math.floor(s/3600)+" h";
+const val=(v,l,u,st)=>v==null?`<div class="v na"><b>brak</b><span>${l}</span></div>`:`<div class="v ${st||""}"><b>${v}</b><span>${l}${u?" "+u:""}</span></div>`;
+const zle=(v,lo,hi)=>v!=null&&(v<lo||v>hi)?"bad":"";
+const ek=e=>e==2?val(null,"EKG"):val(E[e],"EKG","",e==0?"t ok":e==1?"t bad":"t");
+const STAN=["","nadaję…","dostarczone do sieci","brak potwierdzenia, spróbuj znowu"];
+// wykresik: h = [[wiek_s,kat,hr,resp,spo2],...] od najnowszego; i = indeks wartosci; lo-hi = norma
+function sp(h,i,lo,hi,lab){
+ const pts=h.slice().reverse(),vs=pts.map(r=>r[i]).filter(v=>v!=null);
+ const last=pts.length?pts[pts.length-1][i]:null;
+ let head=`<div><span>${lab}</span><span>${last==null?"brak":last}</span></div>`;
+ if(!vs.length)return `<div class="sp">${head}<svg viewBox="0 0 120 34"><text x="60" y="21" fill="#5b6170" font-size="10" text-anchor="middle">brak danych</text></svg></div>`;
+ let mn=Math.min(lo,...vs),mx=Math.max(hi,...vs);const pad=(mx-mn)*.12+1;mn-=pad;mx+=pad;
+ const W=120,H=34,n=pts.length,x=k=>n<2?W/2:4+k*(W-8)/(n-1),y=v=>H-3-(v-mn)*(H-6)/(mx-mn);
+ let path="",pen=false,dots="";
+ pts.forEach((r,k)=>{const v=r[i];if(v==null){pen=false;return;}path+=(pen?"L":"M")+x(k).toFixed(1)+" "+y(v).toFixed(1);pen=true;
+  dots+=`<circle cx="${x(k).toFixed(1)}" cy="${y(v).toFixed(1)}" r="2.6" fill="${KC[r[1]]||"#5b6170"}" stroke="${r[1]==4?"#c9ccd3":"#11141a"}" stroke-width="${r[1]==4?1.2:.8}"/>`;});
+ return `<div class="sp">${head}<svg viewBox="0 0 ${W} ${H}"><rect x="0" y="${y(hi).toFixed(1)}" width="${W}" height="${(y(lo)-y(hi)).toFixed(1)}" fill="#3dd68c" opacity=".08"/>
+ <path d="${path}" fill="none" stroke="#8b93a1" stroke-width="1.2"/>${dots}</svg></div>`;}
+function loc(g){if(!g)return `<span class="loc"><small>pozycja: brak</small></span>`;
+ const la=(g[0]/1e5).toFixed(5),lo=(g[1]/1e5).toFixed(5);
+ return `<span class="loc">&#128205; <a href="https://www.google.com/maps?q=${la},${lo}" target="_blank" rel="noopener">${la}, ${lo}</a> <small>${g[2]?"budynek + korekta GPS":"pozycja budynku (ustalona)"}, ${ago(g[3])} temu</small></span>`;}
+// mapa offline: pacjenci wzgledem punktu budynku, siatka w metrach (bez podkladu, telefon nie ma internetu)
+const REF=[52.23352,21.03947];
+function mapa(L){const P=L.filter(p=>p.g);if(!P.length)return "";
+ const xy=P.map(p=>{const la=p.g[0]/1e5,lo=p.g[1]/1e5;return{p,x:(lo-REF[1])*111320*Math.cos(REF[0]*Math.PI/180),y:(la-REF[0])*111320};});
+ let R=Math.max(25,...xy.map(q=>Math.hypot(q.x,q.y)))*1.25;const krok=[10,25,50,100,250,500,1000].find(k=>k>=R/2)||1000;R=Math.max(R,krok*2);
+ const W=300,c=W/2,sk=(W/2-14)/R;let g="";
+ for(let r=krok;r<=R;r+=krok)g+=`<circle cx="${c}" cy="${c}" r="${(r*sk).toFixed(1)}" fill="none" stroke="#262a33"/>`;
+ g+=`<line x1="${c}" y1="6" x2="${c}" y2="${W-6}" stroke="#262a33"/><line x1="6" y1="${c}" x2="${W-6}" y2="${c}" stroke="#262a33"/>`;
+ g+=`<rect x="${c-5}" y="${c-5}" width="10" height="10" fill="none" stroke="#8b93a1"/><text x="${c+8}" y="${c-8}" fill="#8b93a1" font-size="10">budynek</text>`;
+ g+=`<text x="${c}" y="14" fill="#5b6170" font-size="10" text-anchor="middle">N</text><text x="${W-8}" y="${W-8}" fill="#5b6170" font-size="10" text-anchor="end">okrąg = ${krok} m</text>`;
+ for(const q of xy){const X=c+q.x*sk,Y=c-q.y*sk,k=q.p.lost?3:q.p.sos!=null?5:q.p.cat;
+  g+=`<circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="8" fill="${KC[k]}" stroke="${k==4?"#c9ccd3":"#0f1115"}" stroke-width="2"/><text x="${X.toFixed(1)}" y="${(Y+3.5).toFixed(1)}" fill="${k==1||k==0?"#0f1115":"#fff"}" font-size="10" font-weight="700" text-anchor="middle">${q.p.id}</text>`;}
+ return `<div class="card mapa"><div class="hd"><span class="name">Mapa (offline)</span><span class="gost">względem budynku, bez podkładu</span></div><svg viewBox="0 0 ${W} ${W}" style="width:100%;max-width:340px;display:block;margin:8px auto 0">${g}</svg></div>`;}
+async function tick(){try{
+ const d=await (await fetch("/data",{cache:"no-store"})).json();
+ const L=d.p.sort((a,b)=>pr(a)-pr(b)||a.id-b.id);let c={s:0,r:0,k:0,y:0,g:0,l:0},alarm=false,h="";
+ for(const p of L){
+  if(p.sos!=null){c.s++;if(!prev["s"+p.id])alarm=true;}prev["s"+p.id]=p.sos!=null;
+  if(p.lost)c.l++;else if(p.cat==2)c.r++;else if(p.cat==4)c.k++;else if(p.cat==1)c.y++;else if(p.cat==0)c.g++;
+  const nowRed=!p.lost&&(p.cat==2||p.cat==4),isNew=nowRed&&prev[p.id]!==p.cat;if(isNew)alarm=true;prev[p.id]=p.lost?-1:p.cat;
+  const due=p.exp-p.age;
+  const pz=p.pz?`<span class="gost">„Ratownik w drodze”: ${STAN[p.pz[1]]} (${ago(p.pz[0])} temu)</span>`:"";
+  h+=`<div class="card c${p.cat}${isNew?" new":""}${p.sos!=null?" sos":""}"><div class="hd"><span class="name">Pacjent ${p.id}${p.reag?'<span class="reag">reaguje (OK)</span>':""}</span>
+  <span class="badge b${p.lost?3:p.cat}">${p.lost?"BRAK ŁĄCZNOŚCI":K[p.cat]}</span></div>
+  ${p.sos!=null?`<div class="sosbar"><span>SOS: pacjent wezwał pomoc ${ago(p.sos)} temu</span></div>`:""}
+  <div class="grid">${val(p.hr,"tętno","/min",zle(p.hr,50,110))}${val(p.resp,"oddech","/min",zle(p.resp,12,24))}${val(p.spo2,"SpO2","%",zle(p.spo2,94,100))}${ek(p.ekg)}</div>
+  <div class="hist">${sp(p.h,2,50,110,"tętno")}${sp(p.h,3,12,24,"oddech")}${sp(p.h,4,94,100,"SpO2")}</div>
+  <div class="row">${loc(p.g)}<button class="go" ${p.pz&&p.pz[1]==1?"disabled":""} onclick="wDrodze(${p.id})">&#128657; Ratownik w drodze</button></div>
+  ${pz?`<div class="row">${pz}</div>`:""}
+  <div class="meta"><span>ostatni raport ${ago(p.age)} temu &middot; raportów: ${p.n}${p.ruch?` &middot; ruch ${p.ruch}`:""}</span>
+  <span class="${due<0?"late":""}">${due<0?"spóźniony o "+ago(-due):"następny za ~"+ago(due)}</span>
+  <span>przez węzeł ${p.via} &middot; sygnał ${p.rssi} dBm</span></div></div>`;}
+ $("list").innerHTML=(h?mapa(L)+h:"")||'<div class="empty">Brak pacjentów.<br>Tagi nadają co 10 min (zielony), 5 min (żółty), czerwony i czarny bez przerwy.<br>Naciśnij „Hej, dajcie info”, żeby zapytać od razu.</div>';
+ $("ns").textContent=c.s;$("nr").textContent=c.r;$("nk").textContent=c.k;$("ny").textContent=c.y;$("ng").textContent=c.g;$("nl").textContent=c.l;
+ $("st").textContent=`aktualizacja ${new Date().toLocaleTimeString("pl-PL")} · sieć: ${d.tb} B zamiast ${d.rb} B (−${d.rb?Math.round(100-100*d.tb/d.rb):0}%)`;
+ $("aw").textContent=`Czuwanie: ${Math.floor(d.aw/60)}:${String(d.aw%60).padStart(2,"0")}, potem sen`;
+ $("info").disabled=d.inf&&d.inf[1]==1;
+ $("inf").textContent=!d.inf?"wszystkie tagi zmierzą i odeślą wyniki":d.inf[1]==1?"nadaję zapytanie (ok. 11 s na skok)…":
+  d.inf[1]==2?`zapytanie dostarczone ${ago(d.inf[0])} temu, wyniki w ok. 1–2 min`:"brak potwierdzenia z sieci, spróbuj znowu";
+ if(alarm)beep();
+}catch(e){$("st").textContent="brak połączenia z ratownikiem (śpi albo poza zasięgiem Wi-Fi)";}}
+tick();setInterval(tick,2000);
+</script></body></html>
